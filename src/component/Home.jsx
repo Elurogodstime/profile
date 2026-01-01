@@ -23,7 +23,7 @@ function Home() {
   const [descriptionRef, descriptionVisible] = useScrollAnimation(0.3)
   const [buttonsRef, buttonsVisible] = useScrollAnimation(0.3)
 
-  // Toggle
+  // Toggle menu
   function toggleMenu() {
     setOpen(prev => !prev)
   }
@@ -64,11 +64,11 @@ function Home() {
     <>
       {/* MENU-BAR SECTION */}
       <section className="menu-bar fixed top-0 left-0 right-0 z-50">
-        <div className="menu flex justify-between items-center bg-black/90 backdrop-blur-md border-b border-gray-800 max-sm:bg-white md:bg-linear-to-r from-black via-gray-900 to-black max-sm:rounded-4xl max-sm:mx-5 max-sm:shadow shadow-blue-500 max-sm:my-5 text-white p-5">
+        <div className="menu flex justify-between items-center bg-black/90 backdrop-blur-md border-b border-gray-800 max-sm:bg-black/90 max-sm:backdrop-blur-md max-sm:border-b max-sm:border-gray-800 md:bg-linear-to-r from-black via-gray-900 to-black max-sm:rounded-4xl max-sm:mx-5 max-sm:shadow shadow-blue-500 max-sm:my-5 text-white p-5">
           {/* LOGO */}
           <div className="logo flex items-center">
             <img className='w-25 max-sm:hidden' src={logo} alt="myLogo" />
-            <img src={logo2} className='w-25 hidden max-sm:block' alt="myLogo-small" />
+            <img src={logo2} className='w-25 hidden max-sm:block' alt="myLogo-small" style={{ filter: 'invert(1)' }} />
           </div>
 
           {/* DESKTOP NAV */}
@@ -90,7 +90,7 @@ function Home() {
           </div>
 
           {/* HAMBURGER ICON (mobile) */}
-          <div onClick={toggleMenu} className="hambuger px-5 py-2 w-20 text-black md:hidden cursor-pointer" aria-hidden="false">
+          <div onClick={toggleMenu} className="hambuger px-5 py-2 w-20 text-white md:hidden cursor-pointer" aria-hidden="false">
             <FaBars size={28} />
           </div>
         </div>
@@ -110,19 +110,18 @@ function Home() {
             role="dialog"
             aria-modal="true"
             aria-label="Main menu"
-            className={`fixed top-0 left-0 h-full w-80 max-w-[85%] bg-linear-to-b from-gray-900 to-black text-white transform transition-transform duration-300 ease-in-out shadow-2xl
+            className={`fixed top-0 left-0 h-full w-80 max-w-[85%] bg-linear-to-b from-gray-900 to-black dark:bg-linear-to-b dark:from-gray-900 dark:to-black text-white dark:text-white transform transition-transform duration-300 ease-in-out shadow-2xl
               ${open ? 'translate-x-0' : '-translate-x-full'}`}
           >
             {/* Header inside sidebar */}
-            <div className="flex items-center justify-between px-6 py-5 border-b border-gray-700">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-gray-700 dark:border-b dark:border-gray-700">
               <div className="flex items-center gap-3">
-                <img src={logo2} alt="logo" className="h-10 w-auto" />
-                <span className="font-bold text-lg text-white">Godstime</span>
+                <img src={logo2} alt="logo" className="h-10 w-auto" style={{ filter: 'invert(1)' }} />
               </div>
               <button
                 onClick={closeMenu}
                 aria-label="Close menu"
-                className="p-2 rounded-full hover:bg-gray-800 transition-colors duration-300"
+                className="p-2 rounded-full hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors duration-300"
               >
                 <FaTimes size={20} />
               </button>
@@ -136,35 +135,35 @@ function Home() {
                     href="#home"
                     ref={firstLinkRef}
                     onClick={closeMenu}
-                    className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 hover:translate-x-2"
+                    className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-300 hover:translate-x-2"
                   >
                     Home
                   </a>
                 </li>
                 <li>
-                  <a href="#about" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 hover:translate-x-2">About</a>
+                  <a href="#about" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-300 hover:translate-x-2">About</a>
                 </li>
                 <li>
-                  <a href="#projects" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 hover:translate-x-2">Projects</a>
+                  <a href="#projects" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-300 hover:translate-x-2">Projects</a>
                 </li>
                 <li>
-                  <a href="#services" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 hover:translate-x-2">Services</a>
+                  <a href="#services" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-300 hover:translate-x-2">Services</a>
                 </li>
                 <li>
-                  <a href="#contact" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 hover:translate-x-2">Contact</a>
+                  <a href="#contact" onClick={closeMenu} className="block text-lg font-medium px-4 py-3 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700 transition-all duration-300 hover:translate-x-2">Contact</a>
                 </li>
 
                 <li className="mt-6">
                     <a href="#contact">
-                  <button onClick={closeMenu} className='w-full button px-6 py-3 text-white rounded-full font-semibold transition-all duration-300 hover:scale-105'>Hire Me!</button>
+                  <button onClick={closeMenu} className='w-full button px-6 py-3 text-white dark:text-white rounded-full font-semibold transition-all duration-300 hover:scale-105'>Hire Me!</button>
                     </a>
                 </li>
               </ul>
             </nav>
 
             {/* Footer in sidebar */}
-            <div className="mt-auto px-6 py-5 border-t border-gray-700">
-              <p className="text-sm text-gray-400">© {new Date().getFullYear()} Godstime Eluro</p>
+            <div className="mt-auto px-6 py-5 border-t border-gray-700 dark:border-t dark:border-gray-700">
+              <p className="text-sm text-gray-400 dark:text-gray-400">© {new Date().getFullYear()} Godstime Eluro</p>
             </div>
           </aside>
         </div>
@@ -173,7 +172,7 @@ function Home() {
 
 
       {/* HERO SECTION */}
-      <section id="home" className="min-h-screen flex items-center justify-center bg-linear-to-br from-black via-gray-900 to-black relative overflow-hidden pt-20">
+      <section id="home" className="min-h-screen flex items-center justify-center bg-linear-to-br from-black via-gray-900 to-black dark:bg-linear-to-br dark:from-black dark:via-gray-900 dark:to-black relative overflow-hidden pt-20">
         {/* Animated background elements */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full blur-3xl animate-pulse"></div>
